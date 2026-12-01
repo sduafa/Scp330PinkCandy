@@ -18,7 +18,7 @@ public sealed class Scp330PinkCandyPlugin : Plugin<Config>
 
     public override string Author => "Server Administrator";
 
-    public override Version Version => new(1, 0, 0);
+    public override Version Version => new(1, 0, 1);
 
     public override Version RequiredApiVersion => new(1, 1, 7);
 
@@ -34,18 +34,19 @@ public sealed class Scp330PinkCandyPlugin : Plugin<Config>
 
     private void OnInteractingScp330(PlayerInteractingScp330EventArgs ev)
     {
-        float configured = Config.PinkCandyChance;
-        if (float.IsNaN(configured))
+        if (!ev.IsAllowed || ev.CandyType == CandyKindID.None)
             return;
 
-        double chance = Math.Max(0d, Math.Min(100d, configured));
+        float chance = Config.PinkCandyChance;
+        if (float.IsNaN(chance) || chance <= 0f)
+            return;
 
-        if (!ev.IsAllowed || random.NextDouble() * 100d >= chance)
+        if (chance < 100f && random.NextDouble() * 100d >= chance)
             return;
 
         ev.CandyType = CandyKindID.Pink;
 
         if (Config.Debug)
-            Logger.Debug($"Gave Pink Candy to {ev.Player.DisplayName} from SCP-330.");
+            Logger.Debug($"Selected Pink Candy for {ev.Player.DisplayName}'s SCP-330 interaction.");
     }
 }

@@ -9,7 +9,7 @@ An [SCP: Secret Laboratory](https://store.steampowered.com/app/700330/) [LabAPI]
 - Listens to the `PlayerEvents.InteractingScp330` event.
 - Sets the retrieved candy to `CandyKindID.Pink` based on `PinkCandyChance` (0–100).
 - The probability is clamped between 0 and 100; invalid values (such as `NaN`) are ignored.
-- Only takes effect when the event is allowed (`IsAllowed`), so it does not override another plugin's decision to deny candy.
+- Preserves denied interactions and skips replacement when another plugin has set the candy to `CandyKindID.None`.
 - Includes optional debug logging.
 
 ## Requirements
@@ -19,9 +19,7 @@ An [SCP: Secret Laboratory](https://store.steampowered.com/app/700330/) [LabAPI]
 
 ## Installation
 
-1. Place `Scp330PinkCandy.dll` into the LabAPI plugins directory:
-   - Default: `%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\`
-   - With hoster policy (`gamedir_for_configs: true` in `hoster_policy.txt`): `AppData\SCP Secret Laboratory\LabAPI\plugins\` inside the server directory.
+1. Place `Scp330PinkCandy.dll` in `%APPDATA%\SCP Secret Laboratory\LabAPI\plugins\global\` to load it on all ports, or in `plugins\<port>\` under the same LabAPI directory for a single port. With `gamedir_for_configs: true` in `hoster_policy.txt`, use the corresponding folder under the server's `AppData\SCP Secret Laboratory\LabAPI\` directory.
 2. Restart the server.
 
 ## Configuration
