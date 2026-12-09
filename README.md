@@ -2,7 +2,7 @@
 
 An [SCP: Secret Laboratory](https://store.steampowered.com/app/700330/) [LabAPI](https://github.com/northwood-studios/LabAPI) plugin that replaces candy taken from SCP-330 with **Pink Candy** based on a configurable probability.
 
-> LabAPI (`Northwood.LabAPI` 1.1.7).
+> Targets SCP: Secret Laboratory 15.0 and LabAPI 1.2.0.
 
 ## Features
 
@@ -14,7 +14,7 @@ An [SCP: Secret Laboratory](https://store.steampowered.com/app/700330/) [LabAPI]
 
 ## Requirements
 
-- SCP: Secret Laboratory dedicated server with LabAPI 1.1.7+ (bundled with every official server build).
+- SCP: Secret Laboratory 15.0 dedicated server with its bundled LabAPI 1.2.0.
 - No separate LabAPI installation is required.
 
 ## Installation
@@ -47,20 +47,10 @@ unsupported_loading: Default
 Requires the .NET SDK and the .NET Framework 4.8 targeting pack:
 
 ```powershell
+$env:SCPSL_MANAGED = 'D:\SteamLibrary\steamapps\common\SCP Secret Laboratory Dedicated Server\SCPSL_Data\Managed'
 dotnet build Scp330PinkCandy.csproj -c Release
 ```
 
 Output: `bin/Release/net48/Scp330PinkCandy.dll`.
 
-Project references:
-
-- NuGet `Northwood.LabAPI` 1.1.7 (`PrivateAssets="all"` and `ExcludeAssets="runtime"`; it is not copied to the output).
-- `refs/Assembly-CSharp-Publicized.dll`: game assembly used only to compile against `CandyKindID` (`Private=false`, not packaged).
-
-## Repository contents
-
-- Source: `Config.cs`, `Scp330PinkCandyPlugin.cs`, `Scp330PinkCandy.csproj`
-- Build reference: `refs/Assembly-CSharp-Publicized.dll`
-- `bin/` and `obj/` are ignored and not tracked; build the plugin locally to produce the DLL.
-
-> Note: the game assembly in `refs/` is © Northwood Studios and is included only as a compile-time reference. Do not redistribute it separately.
+Set `SCPSL_MANAGED` to the Managed directory in your server installation. The build uses its `LabApi.dll` and `Northwood.SCPSL.dll` as compile-time references.

@@ -18,9 +18,9 @@ public sealed class Scp330PinkCandyPlugin : Plugin<Config>
 
     public override string Author => "Server Administrator";
 
-    public override Version Version => new(1, 0, 1);
+    public override Version Version => new(1, 1, 0);
 
-    public override Version RequiredApiVersion => new(1, 1, 7);
+    public override Version RequiredApiVersion => new(1, 2, 0);
 
     public override void Enable()
     {

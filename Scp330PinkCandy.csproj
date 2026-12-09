@@ -8,12 +8,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- LabAPI is bundled with every SCP:SL dedicated server, so it must not be shipped with the plugin. -->
-    <PackageReference Include="Northwood.LabAPI" Version="1.1.7" PrivateAssets="all" ExcludeAssets="runtime" />
-    <!-- Game reference assembly, used for InventorySystem.Items.Usables.Scp330.CandyKindID. -->
-    <Reference Include="Assembly-CSharp">
-      <HintPath>refs\Assembly-CSharp-Publicized.dll</HintPath>
+    <Reference Include="LabApi">
+      <HintPath>$(SCPSL_MANAGED)/LabApi.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Northwood.SCPSL">
+      <HintPath>$(SCPSL_MANAGED)/Northwood.SCPSL.dll</HintPath>
       <Private>false</Private>
     </Reference>
   </ItemGroup>
+  <Target Name="CheckServerReferences" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(SCPSL_MANAGED)/LabApi.dll') Or !Exists('$(SCPSL_MANAGED)/Northwood.SCPSL.dll')" Text="Set SCPSL_MANAGED to the dedicated server's SCPSL_Data/Managed directory." />
+  </Target>
 </Project>
